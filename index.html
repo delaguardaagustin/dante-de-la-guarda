@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dante de la Guarda · Psicólogo</title>
+<meta name="description" content="Dante de la Guarda, psicólogo con formación en ingeniería. Acompañamiento en ansiedad, estrés, ánimo, relaciones y decisiones. Agenda por WhatsApp.">
+<meta name="theme-color" content="#3E5B74">
+<meta property="og:title" content="Dante de la Guarda · Psicólogo">
+<meta property="og:description" content="Un espacio para entender lo que te pasa y avanzar con pasos concretos.">
+<meta property="og:image" content="dante.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="asistente.css">
+<style>
+:root{--bg:#EEF1F1;--surface:#E1E7E8;--surface-2:#F9FAFA;--text:#1B2631;--muted:#5A6873;--accent:#3E5B74;--accent-2:#6E8B7E;--accent-ink:#FFFFFF;--line:rgba(27,38,49,.12);--asis-tone:#2F4A60;--radius:6px;--maxw:1120px;--font:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--display:'Newsreader',Georgia,'Times New Roman',serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{padding:88px 0}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.6vw,2.8rem);margin-bottom:14px}
+.kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+.lead{color:var(--muted);max-width:56ch;font-size:1.06rem}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.98rem;padding:14px 22px;border-radius:999px;transition:transform .15s ease,filter .15s ease;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn:active{transform:translateY(0)}
+.btn svg{width:19px;height:19px;fill:currentColor}
+.btn--ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn--ghost:hover{background:var(--surface)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.brand{font-family:var(--display);font-size:1.25rem;font-weight:500}
+.brand small{font-family:var(--font);font-size:.78rem;color:var(--muted);margin-left:8px;letter-spacing:.04em}
+.nav{display:none;gap:28px;font-size:.93rem;color:var(--muted)}.nav a:hover{color:var(--text)}
+@media(min-width:900px){.nav{display:flex}}
+.bar .btn{padding:10px 18px;font-size:.9rem}
+/* hero */
+.hero{padding:56px 0 0;overflow:hidden}
+.hero-grid{display:grid;gap:36px;align-items:end}
+@media(min-width:880px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:56px}}
+.hero h1{font-size:clamp(2.7rem,8.4vw,5rem);letter-spacing:-.01em;margin-bottom:20px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p.lead{font-size:clamp(1.05rem,2.3vw,1.22rem);margin-bottom:30px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:34px 0 56px;padding-top:22px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+.facts b{display:block;color:var(--text);font-weight:600;font-size:1rem}
+.portrait{position:relative;background:#F4F5F5;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;max-width:470px;justify-self:center;width:100%}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:62% 6%}
+.portrait .tag{position:absolute;left:16px;bottom:16px;background:var(--surface-2);border:1px solid var(--line);padding:10px 14px;border-radius:var(--radius);font-size:.86rem;line-height:1.35}
+.portrait .tag b{display:block;font-family:var(--display);font-size:1.05rem;font-weight:500}
+/* carrusel */
+.car{position:relative;margin-top:34px}
+.car-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:4px 22px 8px;margin:0 -22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.car-track>*{scroll-snap-align:start;flex:0 0 82%;max-width:360px}
+@media(min-width:700px){.car-track>*{flex-basis:44%}}
+@media(min-width:1040px){.car-track>*{flex-basis:31.5%}}
+.car-ctl{display:flex;align-items:center;justify-content:space-between;margin-top:22px;gap:16px}
+.dots{display:flex;gap:8px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0;transition:background .2s,width .2s}
+.dots button[aria-current="true"]{background:var(--accent);width:24px;border-radius:5px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s}
+.arrows button:hover{background:var(--surface);transform:translateY(-1px)}
+.arrows button:disabled{opacity:.35;cursor:default;transform:none}
+.arrows svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* tarjetas */
+.topic{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;display:flex;flex-direction:column;min-height:270px;transition:transform .2s ease,box-shadow .2s ease}
+.topic:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(27,38,49,.35)}
+.topic .n{font-family:var(--display);font-size:2.2rem;color:var(--accent);line-height:1;margin-bottom:18px}
+.topic h3{font-size:1.45rem;margin-bottom:10px}
+.topic p{color:var(--muted);font-size:.98rem}
+.topic a{margin-top:auto;padding-top:18px;font-weight:600;font-size:.92rem;color:var(--accent)}
+.topic a:hover{text-decoration:underline;text-underline-offset:4px}
+/* método */
+.method{position:relative;background:#1E2B36;color:#EAF0F2;overflow:hidden}
+.method .kicker{color:#A9C3D4}.method .lead{color:#A8B6BF}
+.method-grid{display:grid;gap:48px}
+@media(min-width:880px){.method-grid{grid-template-columns:.9fr 1.1fr;gap:72px}}
+.quote{font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.3;font-style:italic;margin-top:26px;padding-left:20px;border-left:2px solid #A9C3D4}
+.steps{list-style:none;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:24px 0;border-top:1px solid rgba(234,240,242,.14)}
+.steps li:last-child{border-bottom:1px solid rgba(234,240,242,.14)}
+.steps .s{font-family:var(--display);font-size:1.8rem;color:#A9C3D4;line-height:1}
+.steps h3{font-size:1.35rem;margin-bottom:6px}
+.steps p{color:#A8B6BF;font-size:.98rem}
+/* formación */
+.edu-grid{display:grid;gap:16px;margin-top:34px}
+@media(min-width:760px){.edu-grid{grid-template-columns:1fr 1fr}}
+.edu{border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;background:var(--surface-2)}
+.edu .k{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.edu h3{font-size:2rem;margin:8px 0 10px}
+.edu p{color:var(--muted)}
+.course{background:var(--surface);border-radius:var(--radius);padding:26px 24px;min-height:210px;display:flex;flex-direction:column;border:1px solid transparent}
+.course .y{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.course h3{font-size:1.3rem;margin:12px 0 8px}
+.course p{color:var(--muted);font-size:.94rem;margin-top:auto}
+.course.pend{border:1px dashed color-mix(in srgb,var(--accent) 45%,transparent)}
+.subh{font-family:var(--display);font-size:1.6rem;margin-top:64px}
+/* consejos */
+.tips{background:var(--surface)}
+.tip{background:var(--surface-2);border-radius:var(--radius);padding:30px 26px;min-height:300px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.tip .t{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
+.tip h3{font-size:1.55rem;margin:14px 0 12px}
+.tip p{color:var(--muted);font-size:.98rem}
+.tip .how{margin-top:auto;padding-top:18px;font-size:.92rem;color:var(--text);border-top:1px solid var(--line)}
+/* faq */
+.faq{max-width:780px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-family:var(--display);font-size:1.3rem;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-family:var(--font);font-size:1.4rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px;max-width:62ch}
+/* contacto */
+.contact{border-top:1px solid var(--line)}
+.contact-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:880px){.contact-grid{grid-template-columns:1.2fr .8fr}}
+.contact h2{font-size:clamp(2.2rem,6vw,3.6rem)}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;padding:28px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius)}
+.contact dt{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.contact dd{font-size:1rem}
+.note{margin-top:22px;font-size:.88rem;color:var(--muted);max-width:60ch}
+footer{border-top:1px solid var(--line);padding:30px 0 96px;color:var(--muted);font-size:.88rem}
+.foot{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+.foot .name{font-family:var(--display);font-size:1.05rem;color:var(--text)}
+
+/* fondo con curvas de nivel */
+.hero{position:relative;background:radial-gradient(900px 520px at 78% 20%,rgba(110,139,126,.14),transparent 62%),radial-gradient(700px 480px at 8% 85%,rgba(62,91,116,.10),transparent 60%)}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1400 900%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cg fill=%22none%22 stroke=%22%233E5B74%22 stroke-width=%221.1%22 opacity=%22.22%22%3E%3Cpath d=%22M1038,260 L1039,269 L1034,278 L1026,285 L1018,291 L1008,296 L997,298 L985,296 L975,293 L966,292 L954,293 L940,293 L928,288 L923,279 L925,269 L930,260 L933,253 L935,245 L939,238 L945,232 L954,227 L963,222 L974,217 L987,214 L999,216 L1008,224 L1012,234 L1015,241 L1022,246 L1031,252 L1038,260Z%22/%3E%3Cpath d=%22M1090,260 L1086,277 L1077,292 L1065,306 L1050,318 L1030,325 L1008,325 L989,322 L971,322 L951,327 L925,330 L901,325 L886,311 L884,292 L887,275 L890,260 L891,246 L894,232 L903,219 L916,208 L930,196 L947,184 L968,175 L992,175 L1013,186 L1025,202 L1034,215 L1047,224 L1066,232 L1083,244 L1090,260Z%22/%3E%3Cpath d=%22M1138,260 L1131,284 L1121,307 L1105,327 L1080,342 L1048,347 L1018,346 L993,349 L966,360 L932,371 L894,370 L866,354 L854,328 L852,302 L850,280 L846,260 L846,239 L855,219 L869,200 L885,182 L902,160 L928,141 L962,134 L996,145 L1022,165 L1040,183 L1061,193 L1090,201 L1118,214 L1135,236 L1138,260Z%22/%3E%3Cpath d=%22M1183,260 L1180,292 L1168,322 L1141,347 L1101,360 L1061,364 L1029,371 L998,388 L959,409 L911,418 L868,404 L841,374 L828,342 L818,313 L806,287 L800,260 L805,232 L818,207 L831,180 L845,149 L869,118 L910,101 L958,106 L999,127 L1029,148 L1059,158 L1097,163 L1138,175 L1168,198 L1181,228 L1183,260Z%22/%3E%3Cpath d=%22M1235,260 L1233,300 L1209,335 L1164,359 L1115,371 L1077,384 L1045,409 L1006,442 L951,462 L894,456 L850,427 L822,390 L799,357 L777,327 L761,294 L760,260 L768,227 L775,192 L780,152 L797,110 L839,79 L899,74 L956,92 L1001,112 L1041,122 L1087,122 L1140,129 L1184,150 L1211,184 L1226,221 L1235,260Z%22/%3E%3Cpath d=%22M1291,260 L1277,307 L1232,343 L1177,366 L1133,386 L1104,419 L1069,463 L1014,499 L945,505 L883,481 L837,444 L799,409 L763,377 L735,341 L724,300 L724,260 L722,219 L714,172 L718,119 L754,74 L820,55 L894,64 L955,81 L1005,87 L1058,81 L1120,80 L1179,97 L1222,130 L1253,170 L1278,213 L1291,260Z%22/%3E%3Cpath d=%22M1338,260 L1299,310 L1241,346 L1194,375 L1169,416 L1144,471 L1095,522 L1020,543 L942,530 L876,497 L821,465 L769,433 L727,396 L702,352 L692,305 L679,260 L654,209 L639,148 L661,89 L729,53 L815,48 L891,58 L951,58 L1011,44 L1079,33 L1150,42 L1210,71 L1260,109 L1304,153 L1337,204 L1338,260Z%22/%3E%3Cpath d=%22M1358,260 L1302,311 L1256,351 L1237,398 L1226,462 L1189,528 L1115,567 L1024,569 L939,546 L866,520 L798,493 L739,458 L700,411 L677,360 L650,312 L607,260 L568,195 L570,125 L629,71 L724,49 L813,46 L883,38 L945,16 L1018,-7 L1098,-9 L1174,12 L1242,45 L1307,84 L1362,134 L1384,196 L1358,260Z%22/%3E%3Cpath d=%22M1355,260 L1312,312 L1301,366 L1307,436 L1289,514 L1223,572 L1126,592 L1026,585 L936,569 L852,551 L776,521 L719,475 L681,421 L640,372 L578,323 L513,260 L488,183 L531,112 L626,69 L725,50 L802,31 L865,-1 L938,-36 L1024,-52 L1113,-43 L1198,-19 L1283,11 L1362,54 L1409,118 L1402,193 L1355,260Z%22/%3E%3Cpath d=%22M1358,260 L1357,319 L1382,393 L1387,479 L1337,554 L1242,596 L1132,607 L1029,607 L931,602 L839,582 L763,539 L707,485 L651,437 L572,395 L480,339 L424,260 L443,175 L528,111 L631,72 L712,40 L775,-4 L844,-51 L932,-81 L1029,-86 L1128,-77 L1230,-61 L1332,-29 L1407,30 L1425,113 L1394,195 L1358,260Z%22/%3E%3Cpath d=%22M1399,260 L1444,333 L1476,424 L1450,513 L1364,576 L1252,610 L1142,629 L1034,641 L927,634 L832,598 L756,547 L685,502 L591,469 L475,426 L385,354 L373,260 L440,175 L539,115 L620,66 L678,11 L739,-49 L825,-94 L927,-115 L1034,-122 L1149,-124 L1269,-111 L1372,-62 L1421,23 L1412,117 L1389,196 L1399,260Z%22/%3E%3Cpath d=%22M283,640 L284,647 L280,653 L275,659 L268,663 L261,667 L252,668 L244,667 L236,665 L229,664 L220,665 L210,665 L201,661 L197,654 L199,646 L202,640 L205,634 L206,629 L209,623 L214,619 L220,615 L227,611 L235,608 L245,605 L254,607 L261,613 L264,620 L266,626 L271,630 L278,634 L283,640Z%22/%3E%3Cpath d=%22M335,640 L332,654 L323,668 L313,680 L301,690 L284,696 L265,696 L248,693 L232,694 L215,698 L193,701 L171,696 L159,684 L157,668 L160,653 L162,640 L163,628 L166,615 L174,604 L185,595 L197,585 L211,574 L230,566 L250,566 L268,576 L279,590 L287,601 L298,609 L314,615 L329,626 L335,640Z%22/%3E%3Cpath d=%22M383,640 L377,662 L368,682 L354,701 L331,714 L302,719 L274,718 L251,721 L227,730 L196,740 L162,740 L136,725 L125,702 L124,678 L122,659 L118,640 L118,621 L126,603 L140,586 L153,569 L169,549 L193,532 L224,526 L255,535 L278,554 L294,570 L313,580 L339,587 L365,599 L381,618 L383,640Z%22/%3E%3Cpath d=%22M429,640 L426,669 L415,698 L390,721 L353,733 L315,737 L285,743 L257,759 L220,779 L176,787 L135,774 L111,746 L99,716 L89,690 L78,665 L73,640 L77,614 L89,590 L101,565 L114,536 L137,508 L175,492 L220,497 L258,516 L286,536 L314,545 L349,550 L387,561 L415,582 L427,611 L429,640Z%22/%3E%3Cpath d=%22M480,640 L478,678 L456,711 L414,733 L367,745 L331,757 L302,781 L264,811 L213,831 L159,825 L117,797 L91,763 L70,732 L49,703 L34,672 L32,640 L40,608 L46,576 L51,538 L67,498 L107,469 L163,465 L217,481 L260,501 L297,509 L341,510 L391,516 L432,537 L458,568 L472,603 L480,640Z%22/%3E%3Cpath d=%22M536,640 L523,684 L480,719 L427,741 L386,760 L358,791 L325,834 L272,867 L207,873 L148,850 L104,815 L68,782 L34,751 L7,717 L-4,678 L-4,640 L-6,601 L-13,556 L-10,506 L25,463 L88,445 L158,453 L216,470 L263,475 L315,470 L374,468 L429,484 L470,516 L500,554 L524,595 L536,640Z%22/%3E%3Cpath d=%22M583,640 L546,688 L490,722 L446,751 L422,789 L398,842 L350,891 L279,912 L203,899 L140,868 L87,836 L38,806 L-3,771 L-26,728 L-36,683 L-49,640 L-72,591 L-87,532 L-65,476 L-1,442 L82,437 L155,446 L213,446 L269,433 L335,423 L403,431 L461,458 L508,496 L551,537 L582,586 L583,640Z%22/%3E%3Cpath d=%22M604,640 L551,689 L506,728 L487,773 L477,835 L441,898 L370,936 L282,938 L201,916 L130,890 L65,865 L8,831 L-30,785 L-52,736 L-78,690 L-119,640 L-157,577 L-155,510 L-98,458 L-7,437 L79,434 L146,426 L207,405 L276,383 L354,381 L427,400 L492,432 L555,470 L609,518 L630,579 L604,640Z%22/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.hero>.wrap{position:relative}
+.method::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1400 900%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cg fill=%22none%22 stroke=%22%23A9C3D4%22 stroke-width=%221.1%22 opacity=%22.16%22%3E%3Cpath d=%22M1038,260 L1039,269 L1034,278 L1026,285 L1018,291 L1008,296 L997,298 L985,296 L975,293 L966,292 L954,293 L940,293 L928,288 L923,279 L925,269 L930,260 L933,253 L935,245 L939,238 L945,232 L954,227 L963,222 L974,217 L987,214 L999,216 L1008,224 L1012,234 L1015,241 L1022,246 L1031,252 L1038,260Z%22/%3E%3Cpath d=%22M1090,260 L1086,277 L1077,292 L1065,306 L1050,318 L1030,325 L1008,325 L989,322 L971,322 L951,327 L925,330 L901,325 L886,311 L884,292 L887,275 L890,260 L891,246 L894,232 L903,219 L916,208 L930,196 L947,184 L968,175 L992,175 L1013,186 L1025,202 L1034,215 L1047,224 L1066,232 L1083,244 L1090,260Z%22/%3E%3Cpath d=%22M1138,260 L1131,284 L1121,307 L1105,327 L1080,342 L1048,347 L1018,346 L993,349 L966,360 L932,371 L894,370 L866,354 L854,328 L852,302 L850,280 L846,260 L846,239 L855,219 L869,200 L885,182 L902,160 L928,141 L962,134 L996,145 L1022,165 L1040,183 L1061,193 L1090,201 L1118,214 L1135,236 L1138,260Z%22/%3E%3Cpath d=%22M1183,260 L1180,292 L1168,322 L1141,347 L1101,360 L1061,364 L1029,371 L998,388 L959,409 L911,418 L868,404 L841,374 L828,342 L818,313 L806,287 L800,260 L805,232 L818,207 L831,180 L845,149 L869,118 L910,101 L958,106 L999,127 L1029,148 L1059,158 L1097,163 L1138,175 L1168,198 L1181,228 L1183,260Z%22/%3E%3Cpath d=%22M1235,260 L1233,300 L1209,335 L1164,359 L1115,371 L1077,384 L1045,409 L1006,442 L951,462 L894,456 L850,427 L822,390 L799,357 L777,327 L761,294 L760,260 L768,227 L775,192 L780,152 L797,110 L839,79 L899,74 L956,92 L1001,112 L1041,122 L1087,122 L1140,129 L1184,150 L1211,184 L1226,221 L1235,260Z%22/%3E%3Cpath d=%22M1291,260 L1277,307 L1232,343 L1177,366 L1133,386 L1104,419 L1069,463 L1014,499 L945,505 L883,481 L837,444 L799,409 L763,377 L735,341 L724,300 L724,260 L722,219 L714,172 L718,119 L754,74 L820,55 L894,64 L955,81 L1005,87 L1058,81 L1120,80 L1179,97 L1222,130 L1253,170 L1278,213 L1291,260Z%22/%3E%3Cpath d=%22M1338,260 L1299,310 L1241,346 L1194,375 L1169,416 L1144,471 L1095,522 L1020,543 L942,530 L876,497 L821,465 L769,433 L727,396 L702,352 L692,305 L679,260 L654,209 L639,148 L661,89 L729,53 L815,48 L891,58 L951,58 L1011,44 L1079,33 L1150,42 L1210,71 L1260,109 L1304,153 L1337,204 L1338,260Z%22/%3E%3Cpath d=%22M1358,260 L1302,311 L1256,351 L1237,398 L1226,462 L1189,528 L1115,567 L1024,569 L939,546 L866,520 L798,493 L739,458 L700,411 L677,360 L650,312 L607,260 L568,195 L570,125 L629,71 L724,49 L813,46 L883,38 L945,16 L1018,-7 L1098,-9 L1174,12 L1242,45 L1307,84 L1362,134 L1384,196 L1358,260Z%22/%3E%3Cpath d=%22M1355,260 L1312,312 L1301,366 L1307,436 L1289,514 L1223,572 L1126,592 L1026,585 L936,569 L852,551 L776,521 L719,475 L681,421 L640,372 L578,323 L513,260 L488,183 L531,112 L626,69 L725,50 L802,31 L865,-1 L938,-36 L1024,-52 L1113,-43 L1198,-19 L1283,11 L1362,54 L1409,118 L1402,193 L1355,260Z%22/%3E%3Cpath d=%22M1358,260 L1357,319 L1382,393 L1387,479 L1337,554 L1242,596 L1132,607 L1029,607 L931,602 L839,582 L763,539 L707,485 L651,437 L572,395 L480,339 L424,260 L443,175 L528,111 L631,72 L712,40 L775,-4 L844,-51 L932,-81 L1029,-86 L1128,-77 L1230,-61 L1332,-29 L1407,30 L1425,113 L1394,195 L1358,260Z%22/%3E%3Cpath d=%22M1399,260 L1444,333 L1476,424 L1450,513 L1364,576 L1252,610 L1142,629 L1034,641 L927,634 L832,598 L756,547 L685,502 L591,469 L475,426 L385,354 L373,260 L440,175 L539,115 L620,66 L678,11 L739,-49 L825,-94 L927,-115 L1034,-122 L1149,-124 L1269,-111 L1372,-62 L1421,23 L1412,117 L1389,196 L1399,260Z%22/%3E%3Cpath d=%22M283,640 L284,647 L280,653 L275,659 L268,663 L261,667 L252,668 L244,667 L236,665 L229,664 L220,665 L210,665 L201,661 L197,654 L199,646 L202,640 L205,634 L206,629 L209,623 L214,619 L220,615 L227,611 L235,608 L245,605 L254,607 L261,613 L264,620 L266,626 L271,630 L278,634 L283,640Z%22/%3E%3Cpath d=%22M335,640 L332,654 L323,668 L313,680 L301,690 L284,696 L265,696 L248,693 L232,694 L215,698 L193,701 L171,696 L159,684 L157,668 L160,653 L162,640 L163,628 L166,615 L174,604 L185,595 L197,585 L211,574 L230,566 L250,566 L268,576 L279,590 L287,601 L298,609 L314,615 L329,626 L335,640Z%22/%3E%3Cpath d=%22M383,640 L377,662 L368,682 L354,701 L331,714 L302,719 L274,718 L251,721 L227,730 L196,740 L162,740 L136,725 L125,702 L124,678 L122,659 L118,640 L118,621 L126,603 L140,586 L153,569 L169,549 L193,532 L224,526 L255,535 L278,554 L294,570 L313,580 L339,587 L365,599 L381,618 L383,640Z%22/%3E%3Cpath d=%22M429,640 L426,669 L415,698 L390,721 L353,733 L315,737 L285,743 L257,759 L220,779 L176,787 L135,774 L111,746 L99,716 L89,690 L78,665 L73,640 L77,614 L89,590 L101,565 L114,536 L137,508 L175,492 L220,497 L258,516 L286,536 L314,545 L349,550 L387,561 L415,582 L427,611 L429,640Z%22/%3E%3Cpath d=%22M480,640 L478,678 L456,711 L414,733 L367,745 L331,757 L302,781 L264,811 L213,831 L159,825 L117,797 L91,763 L70,732 L49,703 L34,672 L32,640 L40,608 L46,576 L51,538 L67,498 L107,469 L163,465 L217,481 L260,501 L297,509 L341,510 L391,516 L432,537 L458,568 L472,603 L480,640Z%22/%3E%3Cpath d=%22M536,640 L523,684 L480,719 L427,741 L386,760 L358,791 L325,834 L272,867 L207,873 L148,850 L104,815 L68,782 L34,751 L7,717 L-4,678 L-4,640 L-6,601 L-13,556 L-10,506 L25,463 L88,445 L158,453 L216,470 L263,475 L315,470 L374,468 L429,484 L470,516 L500,554 L524,595 L536,640Z%22/%3E%3Cpath d=%22M583,640 L546,688 L490,722 L446,751 L422,789 L398,842 L350,891 L279,912 L203,899 L140,868 L87,836 L38,806 L-3,771 L-26,728 L-36,683 L-49,640 L-72,591 L-87,532 L-65,476 L-1,442 L82,437 L155,446 L213,446 L269,433 L335,423 L403,431 L461,458 L508,496 L551,537 L582,586 L583,640Z%22/%3E%3Cpath d=%22M604,640 L551,689 L506,728 L487,773 L477,835 L441,898 L370,936 L282,938 L201,916 L130,890 L65,865 L8,831 L-30,785 L-52,736 L-78,690 L-119,640 L-157,577 L-155,510 L-98,458 L-7,437 L79,434 L146,426 L207,405 L276,383 L354,381 L427,400 L492,432 L555,470 L609,518 L630,579 L604,640Z%22/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;pointer-events:none}
+.method>.wrap{position:relative}
+.contact{background:linear-gradient(180deg,var(--bg),var(--surface))}
+/* botón flotante */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.95rem;padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .15s ease,filter .15s ease}
+.fab:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.fab svg{width:22px;height:22px;fill:currentColor;flex:none}
+.fab .fab-txt{display:none}@media(min-width:560px){.fab .fab-txt{display:inline}}
+@media (prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.reveal.is-visible{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<!-- Demo para Dante de la Guarda (hermano de Agustín, sin costo). Pendientes marcados con «POR COMPLETAR»: teléfono, universidades, cursos, modalidad. -->
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio">Dante de la Guarda<small>Psicólogo</small></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#temas">En qué te ayudo</a><a href="#metodo">Cómo trabajo</a><a href="#formacion">Formación</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn" href="https://wa.me/56900000000?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20agendar%20una%20hora" target="_blank" rel="noopener">Agendar</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Psicólogo · Formación en ingeniería</p>
+      <h1>Entender lo que te pasa, <em>y avanzar</em> paso a paso.</h1>
+      <p class="lead">Soy Dante de la Guarda. Acompaño a personas que viven ansiedad, estrés, ánimo bajo o momentos de cambio, con un trabajo claro, cercano y con objetivos que se pueden ver.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="https://wa.me/56900000000?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20agendar%20una%20hora" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>Agendar una primera sesión</a>
+        <button class="btn btn--ghost" type="button" data-open-asis>Tengo una duda</button>
+      </div>
+      <div class="facts">
+        <span><b>Psicología</b>Título profesional</span>
+        <span><b>Ingeniería</b>Formación de base</span>
+        <span><b>Cursos</b>Especialización continua</span>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="dante.jpg" alt="Dante de la Guarda, psicólogo, con traje oscuro y un libro de psicología en la mano" width="720" height="1330">
+      <figcaption class="tag"><b>Dante de la Guarda</b>Psicólogo</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="temas">
+  <div class="wrap">
+    <p class="kicker">En qué te puedo ayudar</p>
+    <h2>Lo que más se conversa en consulta</h2>
+    <p class="lead">Desliza para ver cada tema. Si no ves el tuyo, escríbeme igual: la primera conversación sirve justamente para ver si puedo ayudarte.</p>
+    <div class="car" data-car>
+      <div class="car-track" tabindex="0" aria-label="Temas de consulta">
+        <article class="topic"><span class="n">01</span><h3>Ansiedad y estrés</h3><p>Preocupación constante, tensión en el cuerpo, dificultad para dormir o crisis de angustia que aparecen sin aviso.</p><a href="https://wa.me/56900000000?text=Hola%20Dante%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20consultar%20por%20ansiedad%20y%20estr%C3%A9s." target="_blank" rel="noopener">Consultar por esto →</a></article>
+        <article class="topic"><span class="n">02</span><h3>Ánimo bajo</h3><p>Cansancio que no se pasa, falta de ganas, sensación de estar en piloto automático o de que nada entusiasma.</p><a href="https://wa.me/56900000000?text=Hola%20Dante%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20consultar%20por%20%C3%A1nimo%20bajo." target="_blank" rel="noopener">Consultar por esto →</a></article>
+        <article class="topic"><span class="n">03</span><h3>Autoestima</h3><p>Exigencia excesiva, miedo a equivocarse, compararse todo el tiempo o no sentirse suficiente.</p><a href="https://wa.me/56900000000?text=Hola%20Dante%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20consultar%20por%20autoestima." target="_blank" rel="noopener">Consultar por esto →</a></article>
+        <article class="topic"><span class="n">04</span><h3>Relaciones y familia</h3><p>Conflictos de pareja, rupturas, límites con la familia o dificultad para decir lo que uno necesita.</p><a href="https://wa.me/56900000000?text=Hola%20Dante%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20consultar%20por%20relaciones%20y%20familia." target="_blank" rel="noopener">Consultar por esto →</a></article>
+        <article class="topic"><span class="n">05</span><h3>Trabajo y estudio</h3><p>Agotamiento laboral, presión académica, procrastinación o un ambiente de trabajo que pesa.</p><a href="https://wa.me/56900000000?text=Hola%20Dante%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20consultar%20por%20trabajo%20y%20estudio." target="_blank" rel="noopener">Consultar por esto →</a></article>
+        <article class="topic"><span class="n">06</span><h3>Decisiones y cambios</h3><p>Cambiar de carrera, emprender, mudarse o cerrar una etapa: ordenar opciones para decidir con más calma.</p><a href="https://wa.me/56900000000?text=Hola%20Dante%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20consultar%20por%20una%20decisi%C3%B3n%20o%20cambio." target="_blank" rel="noopener">Consultar por esto →</a></article>
+      </div>
+      <div class="car-ctl"><div class="dots" role="tablist" aria-label="Ir a tema"></div><div class="arrows"><button type="button" data-prev aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-next aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="method" id="metodo">
+  <div class="wrap method-grid">
+    <div>
+      <p class="kicker">Cómo trabajo</p>
+      <h2>Psicología con método</h2>
+      <p class="lead">Antes de la psicología estudié ingeniería, y de ahí me quedó una forma de trabajar: entender bien el problema, dividirlo en partes y avanzar con pasos que se puedan ver.</p>
+      <p class="quote">Detrás de cada problema hay una persona. El método está para cuidarla, no para apurarla.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="s">1</span><div><h3>Me escribes</h3><p>Por WhatsApp o desde el asistente de esta página. Te respondo para coordinar un horario.</p></div></li>
+      <li><span class="s">2</span><div><h3>Primera sesión</h3><p>Conversamos sobre lo que te trae, sin apuro. Al final te digo con honestidad si puedo ayudarte y cómo.</p></div></li>
+      <li><span class="s">3</span><div><h3>Un plan claro</h3><p>Definimos juntos qué queremos lograr y cómo vamos a notar los avances, sesión a sesión.</p></div></li>
+      <li><span class="s">4</span><div><h3>Herramientas para tu semana</h3><p>Lo que trabajamos en sesión se lleva al día a día, con ejercicios simples entre una sesión y otra.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="formacion">
+  <div class="wrap">
+    <p class="kicker">Formación</p>
+    <h2>Dos carreras y aprendizaje constante</h2>
+    <p class="lead">La psicología para comprender a las personas; la ingeniería para ordenar los problemas y buscar soluciones que funcionen.</p>
+    <div class="edu-grid">
+      <article class="edu reveal"><span class="k">Título profesional</span><h3>Psicología</h3><p>Universidad · año (POR COMPLETAR)</p></article>
+      <article class="edu reveal"><span class="k">Formación de base</span><h3>Ingeniería</h3><p>Especialidad, universidad · año (POR COMPLETAR)</p></article>
+    </div>
+    <h3 class="subh">Cursos y especializaciones</h3>
+    <div class="car" data-car>
+      <div class="car-track" tabindex="0" aria-label="Cursos y especializaciones">
+        <article class="course pend"><span class="y">Año</span><h3>Nombre del curso 1</h3><p>Institución que lo dictó (POR COMPLETAR)</p></article>
+        <article class="course pend"><span class="y">Año</span><h3>Nombre del curso 2</h3><p>Institución que lo dictó (POR COMPLETAR)</p></article>
+        <article class="course pend"><span class="y">Año</span><h3>Nombre del curso 3</h3><p>Institución que lo dictó (POR COMPLETAR)</p></article>
+        <article class="course pend"><span class="y">Año</span><h3>Nombre del curso 4</h3><p>Institución que lo dictó (POR COMPLETAR)</p></article>
+        <article class="course pend"><span class="y">Año</span><h3>Nombre del curso 5</h3><p>Institución que lo dictó (POR COMPLETAR)</p></article>
+      </div>
+      <div class="car-ctl"><div class="dots" role="tablist" aria-label="Ir a curso"></div><div class="arrows"><button type="button" data-prev aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-next aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tips" id="consejos">
+  <div class="wrap">
+    <p class="kicker">Para empezar hoy</p>
+    <h2>Cinco herramientas simples</h2>
+    <p class="lead">No reemplazan una terapia, pero ayudan en los días difíciles. Desliza para verlas.</p>
+    <div class="car" data-car>
+      <div class="car-track" tabindex="0" aria-label="Herramientas simples">
+        <article class="tip"><span class="t">Ansiedad</span><h3>Exhala más largo de lo que inhalas</h3><p>Cuando la exhalación dura más que la inhalación, el cuerpo recibe una señal de calma.</p><p class="how">Inhala en 4 tiempos, exhala en 6. Repite durante 2 minutos.</p></article>
+        <article class="tip"><span class="t">Emociones</span><h3>Ponle nombre a lo que sientes</h3><p>Decir «estoy frustrado» o «tengo miedo» ya baja la intensidad de la emoción.</p><p class="how">Escribe tres palabras sobre cómo te sientes ahora, sin juzgarlas.</p></article>
+        <article class="tip"><span class="t">Preocupaciones</span><h3>Dales una hora fija</h3><p>Postergar la preocupación a un momento definido evita que ocupe todo el día.</p><p class="how">15 minutos a la misma hora para anotar y revisar lo que te inquieta.</p></article>
+        <article class="tip"><span class="t">Procrastinación</span><h3>La regla de los 5 minutos</h3><p>Lo difícil suele ser empezar. Comprometerse solo con cinco minutos baja la resistencia.</p><p class="how">Pon un temporizador de 5 minutos. Si quieres seguir, sigue.</p></article>
+        <article class="tip"><span class="t">Sueño</span><h3>Misma hora para despertar</h3><p>Levantarse a la misma hora, incluso el fin de semana, ordena el reloj interno.</p><p class="how">Elige una hora realista y mantenla siete días seguidos.</p></article>
+      </div>
+      <div class="car-ctl"><div class="dots" role="tablist" aria-label="Ir a herramienta"></div><div class="arrows"><button type="button" data-prev aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-next aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap faq">
+    <p class="kicker">Preguntas frecuentes</p>
+    <h2>Antes de agendar</h2>
+    <details><summary>¿Cuánto dura una sesión?</summary><p>Alrededor de 50 minutos. La frecuencia la definimos juntos según lo que necesites; al comienzo suele ser semanal.</p></details>
+    <details><summary>¿Atiendes online?</summary><p>Modalidad online y/o presencial (POR COMPLETAR). Escríbeme y vemos qué te acomoda más.</p></details>
+    <details><summary>¿Cuál es el valor?</summary><p>Te lo confirmo por WhatsApp junto con los horarios disponibles. Puedes pedir boleta para gestionar reembolso con tu isapre o seguro, según tu plan.</p></details>
+    <details><summary>¿Lo que converso es confidencial?</summary><p>Sí. Todo lo que conversamos en sesión es confidencial, salvo las excepciones que establece la ley cuando existe riesgo para ti o para otras personas.</p></details>
+    <details><summary>¿Y si estoy en una crisis ahora?</summary><p>Si estás pensando en hacerte daño o te sientes en peligro, llama ahora a la línea de prevención del suicidio *4141 (gratuita, todos los días) o al 131 (SAMU). Después, cuando estés a salvo, conversemos.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="kicker">Agenda</p>
+      <h2>Dar el primer paso es lo más difícil. Lo demás lo vemos juntos.</h2>
+      <p class="lead" style="margin:18px 0 28px">Escríbeme por WhatsApp con un horario que te acomode y te respondo para coordinar.</p>
+      <a class="btn" href="https://wa.me/56900000000?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20agendar%20una%20hora" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>Escribir por WhatsApp</a>
+    </div>
+    <dl>
+      <dt>WhatsApp</dt><dd>+56 9 0000 0000 (POR COMPLETAR)</dd>
+      <dt>Modalidad</dt><dd>Online y/o presencial (POR COMPLETAR)</dd>
+      <dt>Horario</dt><dd>Lunes a viernes, a convenir</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><span class="name">Dante de la Guarda · Psicólogo</span><span>© 2026</span></div></footer>
+
+<a class="fab" href="https://wa.me/56900000000?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20agendar%20una%20hora" target="_blank" rel="noopener" aria-label="Conversar con el asistente o agendar por WhatsApp">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>
+<span class="fab-txt">Conversemos</span></a>
+
+<script>
+/* carruseles */
+document.querySelectorAll('[data-car]').forEach(function(car){
+  var track=car.querySelector('.car-track'),items=[].slice.call(track.children),dots=car.querySelector('.dots'),prev=car.querySelector('[data-prev]'),next=car.querySelector('[data-next]');
+  items.forEach(function(it,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ir a '+(i+1));b.onclick=function(){go(i)};dots.appendChild(b)});
+  function step(){return items[1]?items[1].offsetLeft-items[0].offsetLeft:track.clientWidth}
+  function idx(){return Math.round(track.scrollLeft/step())}
+  function go(i){track.scrollTo({left:i*step(),behavior:'smooth'})}
+  function upd(){var i=idx(),max=track.scrollWidth-track.clientWidth-4;[].forEach.call(dots.children,function(d,j){d.setAttribute('aria-current',j===i?'true':'false')});prev.disabled=track.scrollLeft<4;next.disabled=track.scrollLeft>=max}
+  prev.onclick=function(){go(Math.max(0,idx()-1))};next.onclick=function(){go(Math.min(items.length-1,idx()+1))};
+  track.addEventListener('scroll',function(){clearTimeout(track._t);track._t=setTimeout(upd,60)},{passive:true});
+  window.addEventListener('resize',upd);upd();
+});
+/* aparición suave */
+var io='IntersectionObserver' in window&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('is-visible')});
+/* "Tengo una duda" abre el asistente */
+document.querySelectorAll('[data-open-asis]').forEach(function(b){b.addEventListener('click',function(){var f=document.querySelector('.fab');f&&f.click()})});
+</script>
+<script>window.ASISTENTE={
+"negocio":"Dante de la Guarda","persona":"Dante","wa":"56900000000",
+"boton":"Conversemos","confirma":"las horas se confirman",
+"hola":"Hola Dante, vi tu página web","pedido":"me gustaría agendar una sesión","preguntaCuando":"¿Cuándo te gustaría empezar?",
+"saludo":"Hola, soy el asistente de Dante. Te ayudo a dar el primer paso: elige el tema que te gustaría trabajar o escríbeme tu duda.",
+"agendar":"Quiero agendar",
+"cuando":[{"t":"Lo antes posible","m":"Me gustaría empezar lo antes posible."},{"t":"Esta semana","m":"Me acomoda esta semana."},{"t":"El próximo mes","m":"Me acomoda empezar el próximo mes."},{"t":"Solo quiero informarme","m":"Por ahora quiero informarme."}],
+"servicios":[
+ {"n":"Ansiedad y estrés","kw":"ansie|estres|angust|panico|nervio|insomni|dormir","info":"La ansiedad se puede trabajar con muy buenos resultados. ¿Qué es lo que más te está costando?","opts":["Me cuesta dormir","Crisis de angustia","Preocupación constante","Estrés laboral"]},
+ {"n":"Ánimo bajo","kw":"anim|triste|depre|desmotiv|ganas|vacio","info":"Gracias por contarlo, no siempre es fácil. ¿Hace cuánto te sientes así?","opts":["Hace unas semanas","Hace meses","Desde hace mucho"]},
+ {"n":"Autoestima","kw":"autoestima|insegur|confianza|suficiente|exigen","info":"La autoestima se construye, y en terapia hay herramientas concretas para eso."},
+ {"n":"Relaciones y familia","kw":"pareja|relacion|ruptura|familia|separa|divorci|pelea","info":"Las relaciones importantes nos mueven mucho. ¿Por dónde va lo que te gustaría conversar?","opts":["Pareja o ruptura","Familia","Amistades o trabajo"]},
+ {"n":"Trabajo y estudio","kw":"trabajo|laboral|burnout|agotad|estudi|universidad|procrastin","info":"El agotamiento por trabajo o estudio es muy común y tiene salida. Lo vemos con calma en la primera sesión."},
+ {"n":"Decisiones y cambios","kw":"decision|decidir|cambio|carrera|emprend|mudar|etapa","info":"Ordenar las opciones con alguien externo ayuda mucho a decidir con más tranquilidad."}
+],
+"faq":[
+ {"pri":true,"kw":"suicid|matarme|morir|hacerme dano|quitarme la vida|no quiero vivir|autoles|cortarme","r":"Lo que sientes importa y no tienes que pasarlo solo. Si estás pensando en hacerte daño, llama ahora a la línea de prevención del suicidio *4141 (gratuita, todos los días) o al 131 (SAMU). Cuando estés a salvo, Dante puede acompañarte."},
+ {"kw":"precio|valor|cuanto|cobra|costo|tarifa|sale","r":"El valor de la sesión te lo confirma Dante por WhatsApp junto con los horarios disponibles."},
+ {"kw":"online|virtual|videollamada|zoom|meet|distancia|presencial|donde|direccion","r":"Dante te confirma la modalidad (online o presencial) y el lugar al coordinar la primera sesión."},
+ {"kw":"dura|duracion|minutos|frecuencia|cada cuanto","r":"Una sesión dura alrededor de 50 minutos. Al comienzo suele ser semanal, y la frecuencia se ajusta según cómo vayas."},
+ {"kw":"confidencial|privad|secreto|nadie","r":"Todo lo que conversas en sesión es confidencial, salvo las excepciones legales cuando hay riesgo para ti o para otros."},
+ {"kw":"isapre|fonasa|reembolso|boleta|bono|seguro","r":"Puedes pedir boleta para gestionar el reembolso con tu isapre o seguro; cuánto te devuelven depende de tu plan."},
+ {"kw":"curso|formacion|estudio|titulo|universidad|ingenier","r":"Dante es psicólogo, también estudió ingeniería y tiene varios cursos de especialización. Puedes verlos en la sección Formación de esta página."},
+ {"kw":"hijo|hija|nino|adolescente|menor","r":"Para consultas por niños o adolescentes, escríbele a Dante y te orienta sobre si puede atender o a quién derivar."}
+]};</script>
+<script src="asistente.js" defer></script>
+</body>
+</html>
